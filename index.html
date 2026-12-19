@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>數理原力學院 — 國小三～國一數學底層邏輯探險</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-grade="g3">
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand" id="btn-home" title="回到星域大廳">
+        <div class="brand-icon">🧠</div>
+        <div class="brand-title">
+          <h1>數理原力學院</h1>
+          <span>108課綱素養題 · 底層邏輯鑑別遊戲 · 全五級 2,500 題</span>
+        </div>
+      </div>
+
+      <nav class="grade-pills" id="grade-pills" aria-label="選擇年級">
+        <button class="grade-pill active" data-grade="g3">國小三</button>
+        <button class="grade-pill" data-grade="g4">國小四</button>
+        <button class="grade-pill" data-grade="g5">國小五</button>
+        <button class="grade-pill" data-grade="g6">國小六</button>
+        <button class="grade-pill" data-grade="g7">國中一</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="stat-chip" title="累積探索原力 XP">
+          <span>⚡</span>
+          <strong id="hud-xp">0</strong>
+          <span id="hud-rank" style="color:var(--text-muted);font-size:0.75rem;">Lv.1</span>
+        </div>
+        <button class="icon-btn" id="btn-radar-nav" title="底層邏輯鑑別雷達">📊</button>
+        <button class="icon-btn" id="btn-sound" title="切換音效">🔊</button>
+      </div>
+    </header>
+
+    <!-- View 1: Lobby -->
+    <main id="view-lobby" class="view active">
+      <section class="world-banner">
+        <div class="world-info">
+          <div class="world-badge" id="world-badge">🏝️ 國小三年級 · 第二學習階段</div>
+          <h2 id="world-title">奇幻度量島：重新定義「1」與數線結構</h2>
+          <p id="world-desc">從「點數具體物件」跨入「單位量對齊、乘除互逆與圖形邊界」，打破背口訣的慣性！</p>
+          <div class="world-actions">
+            <button class="btn-gold" id="btn-start-diagnostic">🧪 底層邏輯鑑別賽 (10題＋雷達診斷)</button>
+            <button class="btn-light" id="btn-start-mix">🚀 綜合星際闖關 (10題)</button>
+            <button class="btn-light" id="btn-open-vault">📚 500題進度牆</button>
+          </div>
+        </div>
+        <div class="world-progress-box">
+          <div class="wp-row">
+            <span>本年級精通進度</span>
+            <strong id="world-solved-text">0 / 500 題</strong>
+          </div>
+          <div class="wp-bar"><div class="wp-fill" id="world-solved-bar" style="width:0%"></div></div>
+          <div class="wp-sub" id="world-sop-stat">SOP 陷阱免疫率：尚未施測</div>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <h3>🧭 五大底層邏輯專區（每型皆含 100 道獨立題目）</h3>
+        <span>點擊「闖關」隨機抽 10 題，或「100 題庫」逐格點亮</span>
+      </div>
+      <div class="pillars-grid" id="pillars-grid"></div>
+    </main>
+
+    <!-- View 2: Game Play -->
+    <section id="view-game" class="view">
+      <div class="game-topbar">
+        <button class="btn-secondary" id="btn-game-back">← 返回大廳</button>
+        <div class="game-progress">
+          <div class="gp-info">
+            <span id="gp-text">第 1 / 10 題</span>
+            <span id="gp-combo" class="combo-pill hidden">🔥 2 Combo!</span>
+          </div>
+          <div class="gp-track"><div class="gp-fill" id="gp-fill" style="width:0%"></div></div>
+        </div>
+        <div class="stat-chip">
+          <span id="game-mode-label">星際闖關</span>
+          <strong id="game-score">0 分</strong>
+        </div>
+      </div>
+
+      <div class="question-shell">
+        <div class="q-header">
+          <span class="q-badge" id="q-pillar-badge">單位量對齊</span>
+          <span class="q-id-tag" id="q-id-tag">G3-U-001</span>
+          <span class="q-sop-warning" id="q-trap-badge">🛡️ 含 SOP 陷阱偵測</span>
+        </div>
+
+        <div class="q-context-card" id="q-context-card">
+          <span class="q-context-tag" id="q-context-tag">🏪 生活素養情境</span>
+          <p class="q-scenario" id="q-scenario"></p>
+        </div>
+
+        <div class="q-visual-stage" id="q-visual"></div>
+        <div class="q-prompt" id="q-prompt"></div>
+        <div class="options-grid" id="q-options"></div>
+
+        <!-- Stage 2: Why-Check (Logic Verification) -->
+        <div class="why-box hidden" id="why-box">
+          <div class="why-title" id="why-title">🔍 邏輯說理檢核：答對了！再用一句話證明你真的懂底層原理：</div>
+          <div class="why-options" id="why-options"></div>
+        </div>
+
+        <!-- Feedback -->
+        <div class="feedback-box hidden" id="feedback-box">
+          <div class="fb-head">
+            <strong id="fb-title"></strong>
+            <span id="fb-xp-tag" style="font-size:0.84rem;font-weight:800;"></span>
+          </div>
+          <div class="fb-trap hidden" id="fb-trap"></div>
+          <div class="fb-logic" id="fb-logic"></div>
+          <div class="fb-footer">
+            <button class="btn-primary" id="btn-next-q">下一題 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: 100-Question Vault -->
+    <section id="view-vault" class="view">
+      <div class="game-topbar">
+        <button class="btn-secondary" id="btn-vault-back">← 返回大廳</button>
+        <h3 id="vault-heading" style="font-size:1.1rem;font-weight:900;">📚 百題精通進度牆</h3>
+        <button class="btn-primary" id="btn-vault-practice-wrong">🔧 重練本區錯題</button>
+      </div>
+
+      <div class="vault-controls">
+        <div class="vault-tabs" id="vault-tabs"></div>
+        <div class="vault-filter-row">
+          <span id="vault-stat-text">已完成 0 / 100 題</span>
+          <button class="btn-secondary" id="btn-vault-filter" style="padding:5px 11px;font-size:0.78rem;">顯示：全部 100 題</button>
+        </div>
+      </div>
+
+      <div class="vault-grid" id="vault-grid"></div>
+    </section>
+
+    <!-- View 4: Diagnostic Radar -->
+    <section id="view-radar" class="view">
+      <div class="game-topbar">
+        <button class="btn-secondary" id="btn-radar-back">← 返回大廳</button>
+        <h3 id="radar-heading" style="font-size:1.1rem;font-weight:900;">📊 數學底層邏輯鑑別報告</h3>
+        <button class="btn-gold" id="btn-radar-retest">🧪 立即進行 10 題鑑別賽</button>
+      </div>
+
+      <div class="diag-layout">
+        <div class="card-panel">
+          <h3>五維底層邏輯雷達圖</h3>
+          <p class="sub" id="radar-grade-sub">綜合評估答對率與「SOP 陷阱免疫度」（越高代表真正理解概念而非背流程）。</p>
+          <div class="radar-wrap" id="radar-svg-wrap"></div>
+          <div style="display:flex;justify-content:center;gap:14px;font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-top:6px;">
+            <span>🟣 綜合邏輯掌握度</span>
+            <span>🟢 基準線 (70%)</span>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h3>家長／老師檢核診斷與補強建議</h3>
+          <p class="sub">依據五大底層邏輯作答紀錄，自動標記「已安裝到位」或「易受 SOP 口訣干擾」的項目。</p>
+          <div id="diag-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 5: Result -->
+    <section id="view-result" class="view">
+      <div class="result-shell">
+        <div class="result-emoji" id="res-emoji">🏆</div>
+        <h2 id="res-title">探險任務完成！</h2>
+        <p id="res-sub">你成功避開了多個死背公式陷阱，思維架構更穩固了！</p>
+        <div class="metrics-grid">
+          <div class="metric-card"><span>本輪答對</span><strong id="res-acc">0 / 10</strong></div>
+          <div class="metric-card"><span>SOP 陷阱閃避</span><strong id="res-sop">100%</strong></div>
+          <div class="metric-card"><span>獲得原力 XP</span><strong id="res-xp">+0</strong></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button class="btn-secondary" id="btn-res-home">🏠 回到星域大廳</button>
+          <button class="btn-primary" id="btn-res-radar">📊 查看鑑別報告</button>
+          <button class="btn-gold" id="btn-res-again">🔄 再挑戰一輪</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
